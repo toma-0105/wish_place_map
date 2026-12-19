@@ -1,0 +1,8 @@
+<h1>行きたい場所リスト</h1>
+<p style="color: green"><%= notice %></p>
+<%= link_to "場所を登録する", new_place_path %>
+<ul>
+  <% @places.each do |place| %>
+    <li><%= place.name %> (<%= place.address %>)</li>
+  <% end %>
+</ul>

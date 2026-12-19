@@ -1,0 +1,23 @@
+<h1>場所を登録する</h1>
+
+<% if @place.errors.any? %>
+  <ul style="color: red">
+    <% @place.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @place do |f| %>
+  <div>
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name %>
+  </div>
+  <div>
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address %>
+  </div>
+  <%= f.submit "登録する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", places_path %>
