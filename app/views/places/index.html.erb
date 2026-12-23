@@ -3,6 +3,6 @@
 <%= link_to "場所を登録する", new_place_path %>
 <ul>
   <% @places.each do |place| %>
-    <li><%= place.name %> (<%= place.address %>)</li>
+    <li><%= place.name %>（<%= place.address %>）緯度: <%= place.latitude %> / 経度: <%= place.longitude %></li>
   <% end %>
 </ul>
