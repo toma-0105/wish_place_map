@@ -1,8 +1,15 @@
 <h1>行きたい場所リスト</h1>
 <p style="color: green"><%= notice %></p>
 <%= link_to "場所を登録する", new_place_path %>
+
+<div data-controller="map"
+     data-map-places-value="<%= @places.to_json(only: [:name, :latitude, :longitude]) %>"
+     style="height: 400px;">
+</div>
+
 <ul>
   <% @places.each do |place| %>
-    <li><%= place.name %>（<%= place.address %>）緯度: <%= place.latitude %> / 経度: <%= place.longitude %></li>
+    <li><%= place.name %>（<%= place.address %>）
+    緯度: <%= place.latitude %> / 経度: <%= place.longitude %></li>
   <% end %>
 </ul>
